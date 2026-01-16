@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Farhan Khan - XP Portfolio</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" href="https://win98icons.alexmeub.com/icons/png/computer_explorer-4.png">
+</head>
+<body>
+
+    <div id="portrait-warning">
+        <div class="msg-box">
+            <div class="msg-title">Display Properties</div>
+            <div class="msg-body">
+                <img src="https://win98icons.alexmeub.com/icons/png/msg_warning-0.png" alt="warning">
+                <p><strong>Screen Orientation Error</strong><br><br>
+                Please rotate your device to <strong>Landscape Mode</strong> to view Farhan OS correctly.</p>
+            </div>
+        </div>
+    </div>
+
+    <div id="boot-screen" class="screen">
+        <div class="boot-container">
+            <div class="xp-logo-boot">
+                <span class="ms">Microsoft</span>
+                <span class="win">Windows</span>
+                <span class="xp">XP</span>
+            </div>
+            <div class="loading-bar-container">
+                <div class="loading-bar-ticker"></div>
+                <div class="loading-bar-ticker"></div>
+                <div class="loading-bar-ticker"></div>
+            </div>
+            <p class="boot-text">Starting Farhan OS...</p>
+        </div>
+        <div class="copyright">Copyright © Microsoft Corporation</div>
+    </div>
+
+    <div id="login-screen" class="screen hidden">
+        <div class="top-stripe"></div>
+        <div class="login-center">
+            <div class="login-left">
+               <img src="assets/images/xp-logo.png" alt="Windows XP" class="hq-logo">
+                <div class="login-prompt">To begin, click your user name</div>
+            </div>
+            <div class="login-divider"></div>
+            <div class="login-right">
+                <div class="user-item" onclick="startLogin()">
+                    <div class="user-icon-border">
+                        <img src="https://ui-avatars.com/api/?name=Farhan+Khan&background=0055EA&color=fff&size=128" alt="User">
+                    </div>
+                    <div class="user-text">
+                        <div class="name">Farhan</div>
+                        <div class="status">Aspiring Software Engineer</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="bottom-stripe">
+            <div class="shutdown-btn" onclick="location.reload()">
+                <img src="https://win98icons.alexmeub.com/icons/png/shut_down_normal-2.png" alt="off">
+                Turn off computer
+            </div>
+        </div>
+    </div>
+
+    <div id="settings-loader" class="screen hidden">
+        <div class="loader-box">
+            <div class="user-icon-border small">
+                <img src="https://ui-avatars.com/api/?name=Farhan+Khan&background=0055EA&color=fff" alt="User">
+            </div>
+            <div class="loader-text">
+                <h3>Loading your personal settings...</h3>
+            </div>
+        </div>
+    </div>
+
+    <div id="desktop" class="screen hidden">
+        
+        <div class="desktop-icons">
+            <div class="icon" ondblclick="openWindow('about')">
+               <img src="assets/icons/docs.png" alt="Docs">
+                <span>About Me</span>
+            </div>
+            <div class="icon" ondblclick="openWindow('projects')">
+               <img src="assets/icons/folder.png" alt="Projects">
+                <span>My Projects</span>
+            </div>
+            <div class="icon" ondblclick="openWindow('skills')">
+                <img src="assets/icons/settings.png" alt="Skills">
+                <span>Skills</span>
+            </div>
+            <div class="icon" ondblclick="openWindow('experience')">
+                <img src="assets/icons/briefcase.png" alt="Exp">
+                <span>Experience</span>
+            </div>
+            <div class="icon" ondblclick="openWindow('resume')">
+                <img src="assets/icons/Resume.png" alt="IE">
+                <span>Resume</span>
+            </div>
+            <div class="icon" ondblclick="openWindow('contact')">
+                <img src="assets/icons/email.png" alt="Contact">
+                <span>Contact</span>
+            </div>
+        </div>
+
+        <div id="window-area"></div>
+
+        <div class="taskbar">
+            <div class="start-btn" onclick="toggleStartMenu()">
+                <img src="assets/icons/win-logo-sm.png" class="win-logo-sm">
+                start
+            </div>
+            <div class="taskbar-divider"></div>
+            <div class="taskbar-apps" id="taskbar-apps"></div>
+            <div class="tray">
+                <img src="https://win98icons.alexmeub.com/icons/png/loudspeaker_rays-0.png" class="tray-icon">
+                <span id="clock">12:00 PM</span>
+            </div>
+        </div>
+
+        <div id="start-menu" class="hidden">
+            <div class="start-header">
+                <img src="assets/icons/win-logo-sm.png" class="win-logo-sm">
+                <span class="start-name">Farhan Khan</span>
+            </div>
+            <div class="start-body">
+                <div class="col-left">
+                    <div class="menu-item" onclick="openWindow('about')">
+                        <img src="assets/icons/docs.png"> About Me
+                    </div>
+                    <div class="menu-item" onclick="openWindow('projects')">
+                        <img src="assets/icons/folder.png"> Projects
+                    </div>
+                    <div class="menu-item" onclick="openWindow('resume')">
+                        <img src="assets/icons/Resume.png"> Resume
+                    </div>
+                </div>
+                <div class="col-right">
+                    <div class="menu-item" onclick="openWindow('contact')">
+                        <img src="assets/icons/email.png"> E-mail
+                    </div>
+                    <div class="menu-item" onclick="window.open('https://linkedin.com/in/farhan-khan-00a258276', '_blank')">
+                        <img src="https://win98icons.alexmeub.com/icons/png/network_internet_pcs_installer-2.png"> LinkedIn
+                    </div>
+                </div>
+            </div>
+            <div class="start-footer">
+                <div class="shutdown-btn-sm" onclick="location.reload()">
+                    <img src="https://win98icons.alexmeub.com/icons/png/shut_down_normal-2.png"> Turn Off
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <template id="tpl-about">
+        <div class="window-content-inner">
+            <div class="sidebar">
+                <div class="sidebar-title">Profile Tasks</div>
+                <div class="sidebar-item">View Details</div>
+                <div class="sidebar-item">Send Email</div>
+            </div>
+            <div class="main-view">
+                <h3>Farhan Khan</h3>
+                <p class="subtitle">Aspiring Software Engineer | Indore, MP</p>
+                <hr>
+                <p>Computer Science undergraduate with hands-on experience in <strong>Python development, AI-based applications, GUI systems, and web technologies</strong>.</p> 
+                <p>Strong problem-solving mindset with a focus on building real-world, deployable software solutions. Actively seeking Software Engineering or AI internship opportunities.</p>
+                
+                <h4 class="section-head">Education</h4>
+                <p><strong>Bachelor of Technology (B.Tech) in CS</strong><br>
+                Sri Aurobindo Institute of Technology<br>
+                <small>2022 – Present</small></p>
+            </div>
+        </div>
+    </template>
+
+    <template id="tpl-skills">
+        <div class="window-content-inner">
+            <div class="main-view full">
+                <h4>Programming</h4>
+                <ul>
+                    <li>Python (Advanced)</li>
+                    <li>JavaScript</li>
+                    <li>Java (Basic)</li>
+                </ul>
+                <h4>AI & Data</h4>
+                <ul>
+                    <li>Data Analysis</li>
+                    <li>Machine Learning Fundamentals</li>
+                    <li>Real-time Voice Translation</li>
+                </ul>
+                <h4>Tools & Frameworks</h4>
+                <ul>
+                    <li>Tkinter (GUI)</li>
+                    <li>Firebase Firestore</li>
+                    <li>Git / GitHub</li>
+                </ul>
+            </div>
+        </div>
+    </template>
+
+    <template id="tpl-projects">
+        <div class="window-content-inner bg-white">
+            <div class="project-grid">
+                <div class="xp-card">
+                    <div class="card-header">AI Voice Translator</div>
+                    <div class="card-body">
+                        <p>Real-time voice translation web app using JS & Firebase.</p>
+                        <ul>
+                            <li>Low-latency speech-to-text</li>
+                            <li>Real-time data sync</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="xp-card">
+                    <div class="card-header">Python GUI Suite</div>
+                    <div class="card-body">
+                        <p>Desktop apps built with Tkinter (Quizzes, Dashboards).</p>
+                        <ul>
+                            <li>Event-driven logic</li>
+                            <li>Responsive UI components</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </template>
+
+    <template id="tpl-experience">
+        <div class="window-content-inner">
+            <div class="main-view full">
+                <div class="exp-block">
+                    <h4>Graphic Designer</h4>
+                    <p class="company">Mohammed Khambhati & Co. (March 2024 – )</p>
+                    <ul class="exp-list">
+                        <li>Designed a complete company brochure aligned with brand identity.</li>
+                        <li>Collaborated with stakeholders to finalize design requirements.</li>
+                        <li>Delivered print-ready and digital assets.</li>
+                        <li>Iteratively refined designs based on feedback.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </template>
+
+   <template id="tpl-resume">
+    <div class="window-content-inner centered" style="background: white;">
+        
+        <div style="width: 100%; border-bottom: 1px solid #ccc; padding: 5px; margin-bottom: 20px; background: #f0f0f0;">
+            <span style="font-size: 10px; color: #666;">Address:</span> 
+            <span style="background: white; border: 1px solid #999; padding: 2px 5px; font-size: 10px; width: 200px; display: inline-block;">C:\Users\Farhan\Documents\resume.pdf</span>
+        </div>
+
+        <img src="assets/icons/acrobat.png" style="width: 64px; margin-bottom: 10px;">
+        
+        <p><strong>resume.pdf</strong></p>
+        <p style="color: #666; font-size: 10px;">Type: Adobe Acrobat Document</p>
+        <br>
+
+        <a href="assets/resume.pdf" download="Farhan_Khan_Resume.pdf" class="xp-button" style="text-decoration: none; color: black;">
+            Save to Disk
+        </a>
+
+        <a href="assets/resume.pdf" target="_blank" class="xp-button" style="text-decoration: none; color: black;">
+            Open
+        </a>
+
+    </div>
+</template>
+
+    <template id="tpl-resume">
+        <div class="window-content-inner centered" style="background: white;">
+            <div style="width: 100%; border-bottom: 1px solid #ccc; padding: 5px; margin-bottom: 20px; background: #f0f0f0;">
+                <span style="font-size: 10px; color: #666;">Address:</span> 
+                <span style="background: white; border: 1px solid #999; padding: 2px 5px; font-size: 10px; width: 200px; display: inline-block;">C:\Users\Farhan\Documents\Resume.pdf</span>
+                <span style="font-size: 10px; color: green;"> &rarr; Go</span>
+            </div>
+
+            <img src="https://win98icons.alexmeub.com/icons/png/acrobat-4.png" style="width: 64px; margin-bottom: 10px;">
+            <p><strong>Farhan_Khan_Resume.pdf</strong></p>
+            <p style="color: #666; font-size: 10px;">Type: Adobe Acrobat Document (156 KB)</p>
+            <br>
+            <a href="#" class="xp-button">Save to Disk</a>
+            <a href="#" class="xp-button">Open</a>
+        </div>
+    </template>
+
+    <template id="tpl-contact">
+        <div class="window-content-inner">
+            <div class="main-view full">
+                <p>Feel free to reach out for internships or projects.</p>
+                <div class="contact-row">
+                    <img src="https://win98icons.alexmeub.com/icons/png/outlook_express-5.png">
+                    <a href="mailto:farhankhan060624@gmail.com">farhankhan060624@gmail.com</a>
+                </div>
+                <div class="contact-row">
+                    <img src="https://win98icons.alexmeub.com/icons/png/network_internet_pcs_installer-2.png">
+                    <a href="https://linkedin.com/in/farhan-khan-00a258276" target="_blank">LinkedIn Profile</a>
+                </div>
+                <div class="contact-row">
+                    <img src="https://win98icons.alexmeub.com/icons/png/world-3.png">
+                    <span>Indore, Madhya Pradesh, India</span>
+                </div>
+            </div>
+        </div>
+    </template>
+
+    <audio id="startup-sound" src="assets/startup.mp3"></audio>
+
+    <script src="script.js"></script>
+</body>
+</html>
